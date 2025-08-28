@@ -1,0 +1,20 @@
+version: '3.8'
+services:
+  pdf-converter:
+    build: .
+    ports:
+      - "8000:8000"
+    environment:
+      - BROWSER_POOL_SIZE=3
+      - MAX_CONCURRENT_REQUESTS=10
+    volumes:
+      - /dev/shm:/dev/shm  # Shared memory for Chromium[68]
+    deploy:
+      resources:
+        limits:
+          memory: 2G
+          cpus: '1.0'
+    # Use init for proper process handling[68]
+    init: true
+    # Recommended for Chromium in Docker[68]
+    ipc: host
